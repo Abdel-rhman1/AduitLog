@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  # 1. خدمة الـ Agent
+  log-agent:
+    build: .
+    container_name: python-log-agent
+    volumes:
+      - .:/app
+      - /c/path/to/your/logs:/var/log/myapp  # اربط مسار اللوجات الحقيقي هنا
+    environment:
+      - OLLAMA_URL=http://host.docker.internal:11434/api/generate
+    restart: always
+
+  # 2. خدمة الـ Dashboard (Grafana)
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana-dashboard
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/var/lib/grafana/sqlite_db
+    restart: always
