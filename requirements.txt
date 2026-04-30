@@ -1,0 +1,6 @@
+watchdog
+requests
+pandas
+streamlit
+python-dotenv
+plotly

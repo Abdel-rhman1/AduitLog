@@ -1,0 +1,25 @@
+services:
+  ai-monitor:
+    build: .
+    container_name: auditlog-agent
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - LOG_DIRECTORY=/app/logs
+    volumes:
+      - .:/app
+      - /home/abdel-rhman/Documents/Projects/Playstation/storage/logs:/app/logs
+    command: python3 agent.py
+    restart: always
+
+  dashboard:
+    build: .
+    container_name: auditlog-dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+    volumes:
+      - .:/app
+    command: streamlit run dashboard.py --server.address=0.0.0.0
+    restart: always
+
